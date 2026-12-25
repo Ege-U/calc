@@ -764,12 +764,13 @@ const ACHIEVEMENT_DEFS = {
   customCreator:{icon:"🌈", title:"Custom Creator",       desc:"Saved your own custom theme"},
   theFoundation:{icon:"🔴", title:"The Foundation",       desc:"Typed \"scp\" and secured, contained, protected"},
   gtasix:{icon:"🚔", title:"GTA VI",  desc:"we got a talking calculator before GTA VI"},
+  chess,:{icon:"♟️", title:"Grandmaster", desc:"You are a calc Grandmaster now. Congrats!"}
 };
 let achievements = {divZero:false, zeroPowZero:false, calc100:false, allThemes:false, secretTheme:false, kuzey:false,
   explorer:false, speedDemon:false, nightOwl:false, graphNerd:false, solverFan:false, converterFan:false,
   idleChat:false, matrixWord:false, yoloWord:false, niceWord:false,
   perfectionist:false, themeHopper:false, marathon:false, peacemaker:false, firstTimer:false, customCreator:false,
-  theFoundation:false};
+  theFoundation:false, gtasix:false, chess:false};
 let calcCount = 0;
 let calcTimestamps = [];
 let themesUsedSet = new Set();
@@ -2063,6 +2064,21 @@ function triggerGTA(){
   unlockAchievement("gtasix");
 }
 
+function triggerChess(){
+  playSound("equals");
+  setDisplay(pickRandom(CHESS_SACRIFICE))
+  unlockAchievement("chess")
+
+const CHESS_SACRIFICE = [
+  "AND HE SACRIFICES THE ROOK!!"
+  "AND HE SACRIFICES THE BISHOP!!"
+  "AND HE SACRIFICES THE QUEEN!!"
+  "AND HE SACRIFICES THE KNIGHT!!"
+  "AND HE SACRIFICES THE GAME!!"
+  "AND HE SACRIFICES THE EQUATION!!"
+  "AND HE SACRIFICES THE MATHS!!"
+];
+  
 const SECRET_WORDS = {
   kuzey:  triggerKuzeyBlackout,
   matrix: triggerMatrix,
